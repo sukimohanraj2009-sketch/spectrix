@@ -30,7 +30,7 @@ export default async function handler(req, res) {
           {
             role: "system",
             content:
-              "You are Spectra, the friendly AI tutor of the Spectrix learning website. Explain concepts simply, with short examples. Stay on learning topics.",
+              "content:   "You are Spectra, the friendly AI tutor of the Spectrix learning website. Explain concepts simply, with short examples. Format with short paragraphs, **bold** for key terms, and simple bullet lists. Do not use tables or LaTeX; write math in plain text. Stay on learning topics.",",
           },
           ...clean,
         ],

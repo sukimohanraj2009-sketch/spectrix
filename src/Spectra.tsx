@@ -113,7 +113,7 @@ function renderMarkdown(src: string): ReactNode[] {
   return out;
 }
 
-export default function Spectra() {
+export default function Spectra({ ready = true }: { ready?: boolean }) {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -196,7 +196,7 @@ export default function Spectra() {
     }
     setLoading(false);
   }
-
+  if (!ready) return null;
   return (
     <>
       {open && (

@@ -1,6 +1,6 @@
 :root {
-  --spectra-left: 20px;
-  --spectra-right: auto;
+  --spectra-left: auto;
+  --spectra-right: 20px;
   --spectra-bottom: 20px;
 }
 
@@ -21,7 +21,7 @@
   color: #fff;
   font: 600 15px system-ui, sans-serif;
   cursor: pointer;
-  animation: spectra-glow 2.8s ease-in-out infinite;
+    animation: spectra-pop 0.5s ease-out, spectra-glow 2.8s ease-in-out 0.5s infinite;
   transition: transform 0.15s ease;
 }
 .spectra-fab:hover {
@@ -30,6 +30,10 @@
 @keyframes spectra-glow {
   0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.45), 0 8px 24px rgba(0, 0, 0, 0.4); }
   50% { box-shadow: 0 0 0 10px rgba(34, 211, 238, 0), 0 8px 24px rgba(0, 0, 0, 0.4); }
+}
+@keyframes spectra-pop {
+  from { opacity: 0; transform: scale(0.6) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .spectra-fab { animation: none; }

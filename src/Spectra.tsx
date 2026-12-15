@@ -39,7 +39,7 @@ export default function Spectra() {
         ...next,
         {
           role: "assistant",
-          content: data.reply || `Error: ${data.error || ""} ${data.detail || ""}`,
+          content: data.reply || "Sorry, something went wrong. Please try again.",
         },
       ]);
     } catch {

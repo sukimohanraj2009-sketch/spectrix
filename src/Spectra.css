@@ -1,105 +1,195 @@
-.spectra-fab {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 9999;
-  padding: 12px 18px;
-  border: none;
-  border-radius: 999px;
-  background: #6c47ff;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+:root {
+  --spectra-left: 20px;
+  --spectra-right: auto;
+  --spectra-bottom: 20px;
 }
 
+/* ---------- Floating button ---------- */
+.spectra-fab {
+  position: fixed;
+  left: var(--spectra-left);
+  right: var(--spectra-right);
+  bottom: var(--spectra-bottom);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px 8px 10px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(34, 211, 238, 0.55);
+  background: #0b1220;
+  color: #fff;
+  font: 600 15px system-ui, sans-serif;
+  cursor: pointer;
+  animation: spectra-glow 2.8s ease-in-out infinite;
+  transition: transform 0.15s ease;
+}
+.spectra-fab:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+@keyframes spectra-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.45), 0 8px 24px rgba(0, 0, 0, 0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(34, 211, 238, 0), 0 8px 24px rgba(0, 0, 0, 0.4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spectra-fab { animation: none; }
+}
+
+/* ---------- Chat panel ---------- */
 .spectra-panel {
   position: fixed;
-  right: 20px;
-  bottom: 80px;
+  left: var(--spectra-left);
+  right: var(--spectra-right);
+  bottom: calc(var(--spectra-bottom) + 64px);
   z-index: 9999;
-  width: 340px;
+  width: 360px;
   max-width: calc(100vw - 40px);
-  height: 460px;
-  max-height: calc(100vh - 110px);
+  height: 480px;
+  max-height: calc(100vh - 120px);
   display: flex;
   flex-direction: column;
-  background: #fff;
-  color: #222;
-  border-radius: 14px;
+  background: #0b1220;
+  color: #e6edf7;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
   overflow: hidden;
   font-family: system-ui, sans-serif;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
 }
 
 .spectra-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: 10px;
   padding: 12px 14px;
-  background: #6c47ff;
-  color: #fff;
-  font-weight: 600;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(124, 58, 237, 0.3));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
-
-.spectra-header button {
+.spectra-title { flex: 1; line-height: 1.2; }
+.spectra-title strong { display: block; font-size: 16px; color: #fff; }
+.spectra-title small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #9fb3c8;
+}
+.spectra-title small::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+}
+.spectra-close {
   background: none;
   border: none;
-  color: #fff;
-  font-size: 22px;
+  color: #cbd5e1;
+  font-size: 26px;
+  line-height: 1;
   cursor: pointer;
 }
 
+/* ---------- Messages ---------- */
 .spectra-messages {
   flex: 1;
   padding: 12px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
-
 .spectra-msg {
-  max-width: 85%;
-  padding: 8px 12px;
-  border-radius: 12px;
+  max-width: 88%;
+  padding: 9px 13px;
+  border-radius: 14px;
   font-size: 14px;
-  line-height: 1.4;
-  white-space: pre-wrap;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
-
 .spectra-msg.assistant {
   align-self: flex-start;
-  background: #f0eeff;
+  background: rgba(255, 255, 255, 0.07);
 }
-
 .spectra-msg.user {
   align-self: flex-end;
-  background: #6c47ff;
+  background: linear-gradient(135deg, #0891b2, #7c3aed);
   color: #fff;
+  white-space: pre-wrap;
 }
+.spectra-msg p { margin: 0 0 8px; }
+.spectra-msg p:last-child,
+.spectra-msg ul:last-child,
+.spectra-msg ol:last-child { margin-bottom: 0; }
+.spectra-msg .spectra-h { font-weight: 700; font-size: 15px; color: #67e8f9; }
+.spectra-msg ul, .spectra-msg ol { margin: 0 0 8px; padding-left: 20px; }
+.spectra-msg li { margin-bottom: 3px; }
+.spectra-msg code {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+.spectra-msg pre {
+  margin: 0 0 8px;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+.spectra-msg pre code { background: none; padding: 0; }
 
+/* ---------- Input ---------- */
 .spectra-input {
   display: flex;
   gap: 6px;
   padding: 10px;
-  border-top: 1px solid #eee;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
-
 .spectra-input input {
   flex: 1;
-  padding: 8px 10px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 14px;
-}
-
-.spectra-input button {
-  padding: 8px 14px;
-  border: none;
-  border-radius: 8px;
-  background: #6c47ff;
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
   color: #fff;
+  font-size: 14px;
+  outline: none;
+}
+.spectra-input input:focus { border-color: #22d3ee; }
+.spectra-input input::placeholder { color: #8396ab; }
+.spectra-input button {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #22d3ee, #7c3aed);
+  color: #fff;
+  font-weight: 600;
   cursor: pointer;
 }
+
+/* ---------- Buttons you place around the site ---------- */
+.spectra-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font: 600 14px system-ui, sans-serif;
+  color: #fff;
+}
+.spectra-btn-pill {
+  padding: 8px 16px 8px 10px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(34, 211, 238, 0.55);
+  background: #0b1220;
+  box-shadow: 0 4px 18px rgba(34, 211, 238, 0.25);
+  transition: transform 0.15s ease;
+}
+.spectra-btn-pill:hover { transform: translateY(-1px); }
+.spectra-btn-link {
+  padding: 4px 6px;
+  border: none;
+  background: none;
+  color: inherit;
+}
+.spectra-btn-link:hover span { text-decoration: underline; }

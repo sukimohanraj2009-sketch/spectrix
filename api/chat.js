@@ -3,9 +3,13 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
+  if (!process.env.GROQ_API_KEY) {
+    return res.status(500).json({ error: "GROQ_API_KEY is missing on this deployment" });
+  }
+
   const { messages } = req.body || {};
   if (!Array.isArray(messages) || messages.length === 0) {
-    return res.status(400).json({ error: "Invalid request" });
+    return res.status(400).json({ error: "Invalid request body" });
   }
 
   const clean = messages
@@ -39,10 +43,16 @@ export default async function handler(req, res) {
 
     const data = await r.json();
     const reply = data.choices?.[0]?.message?.content;
-    if (!reply) return res.status(502).json({ error: "No reply from AI" });
+
+    if (!reply) {
+      return res.status(502).json({
+        error: "No reply from AI",
+        detail: data?.error?.message || JSON.stringify(data),
+      });
+    }
 
     res.status(200).json({ reply });
   } catch (e) {
-    res.status(500).json({ error: "Server error" });
+    res.status(500).json({ error: "Server error", detail: String(e) });
   }
 }
